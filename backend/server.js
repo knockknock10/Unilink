@@ -19,7 +19,6 @@ import eventRoutes from './routes/eventRoutes.js';
 import groupRoutes from './routes/groupRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
-import seedData from './seed.js';
 
 // Middleware Imports
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
@@ -99,15 +98,6 @@ mainRouter.use('/events', eventRoutes);
 mainRouter.use('/groups', groupRoutes);
 mainRouter.use('/admin', adminRoutes);
 mainRouter.use('/chat', chatRoutes);
-
-mainRouter.get('/seed', async (req, res) => {
-  try {
-    await seedData();
-    res.json({ message: 'Database seeded successfully' });
-  } catch (error) {
-    res.status(500).json({ message: 'Seeding failed', error: error.message });
-  }
-});
 
 mainRouter.get('/', (req, res) => {
   res.json({ 
